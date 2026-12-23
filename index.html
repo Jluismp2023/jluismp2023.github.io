@@ -3,80 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TerraIng Apps</title>
-<meta name="description" content="TerraIng Apps: apps Android para ingeniería civil, agronomía y el día a día, hechas en Ecuador.">
+<title>TerraIng Apps · Aplicaciones para vías y obra civil</title>
+<meta name="description" content="Apps Android para topografía, suelos, zanjas, nivelación y hormigón.">
+<link rel="canonical" href="https://jluismp2023.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TerraIng Apps">
+<meta property="og:description" content="Apps Android para topografía, suelos, zanjas, nivelación y hormigón.">
+<meta property="og:url" content="https://jluismp2023.github.io/">
+<meta property="og:image" content="https://jluismp2023.github.io/og/terraing-apps.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="terraing-logo.png">
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; background: #081726; color: #eef4fa; }
-  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 56px; }
-  header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
-  header img { width: 72px; height: 72px; border-radius: 50%; }
-  h1 { font-size: 1.5rem; margin: 0; }
-  header p { margin: 2px 0 0; color: #9fb4c8; }
-  .apps { display: grid; gap: 12px; }
-  .app { display: block; padding: 14px 16px; border: 1px solid #1d4466; border-radius: 12px; background: #0b1f33; color: inherit; text-decoration: none; }
-  .app:hover { border-color: #3fd0c9; }
-  .app strong { color: #3fd0c9; }
-  .app span { display: block; color: #b8c8d8; font-size: .95rem; }
-  .app .tag { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; font-size: .75rem; background: #e8641c; color: #fff; vertical-align: 2px; }
-  footer { margin-top: 32px; color: #7f95aa; font-size: .9rem; }
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(fuentes/barlow-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(fuentes/barlow-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 700; font-display: swap; src: url(fuentes/barlow-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(fuentes/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(fuentes/barlow-condensed-latin-700-normal.woff2) format("woff2"); }
+:root { color-scheme: light; --noche: #081726; --tinta: #12283b; --gris: #4d6273; --suelo: #edf2ee; --papel: #fff; --linea: #cfdad3; --verde: #2f8f5b; --naranja: #e8641c; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 400 17px/1.5 Barlow, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: var(--papel); overflow-x: clip; }
+h1, h2, h3, h4 { font-family: "Barlow Condensed", Barlow, sans-serif; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+img { max-width: 100%; display: block; }
+.ancho { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+a:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; border-radius: 6px; }
+[id] { scroll-margin-top: 20px; }
+
+.btn { display: inline-block; padding: 9px 16px; border-radius: 8px; background: var(--noche); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; }
+.btn:hover { background: #17405f; }
+.btn.naranja { background: var(--naranja); color: #0b1722; font-size: 17px; padding: 13px 22px; }
+.btn.naranja:hover { background: #ff8440; }
+.btn.claro { background: #fff; color: var(--noche); }
+.btn.claro:hover { background: #d5e3ee; }
+
+/* Portada */
+.cielo { background: var(--noche); color: #fff; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+.marca { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 22px "Barlow Condensed", sans-serif; }
+nav { display: flex; gap: 24px; }
+nav a { color: #c6d5e2; text-decoration: none; font-weight: 500; }
+nav a:hover { color: #fff; }
+.portada { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; padding-top: 48px; padding-bottom: 72px; }
+h1 { font-size: clamp(40px, 5.6vw, 68px); font-weight: 700; line-height: 1; }
+.portada p { margin: 20px 0 28px; font-size: 20px; color: #c6d5e2; max-width: 32em; }
+.buscar h2 { font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+.buscar ul { list-style: none; margin: 0; padding: 0; }
+.buscar a { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid #24425b; color: #fff; text-decoration: none; }
+.buscar b { color: #ff9a5f; font-weight: 700; white-space: nowrap; }
+.buscar a:hover span { text-decoration: underline; }
+
+/* Perfil del terreno con las etapas de la obra */
+.obra { background: linear-gradient(var(--noche) 240px, var(--suelo) 240px); padding-bottom: 72px; }
+.perfil { position: relative; }
+.perfil svg { position: absolute; left: 20px; top: 80px; width: calc(100% - 40px); height: 161px; overflow: visible; }
+.tierra { fill: var(--suelo); }
+.terreno { fill: none; stroke: var(--verde); stroke-width: 5; vector-effect: non-scaling-stroke; }
+.etapas { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); }
+.etapa { position: relative; padding: 230px 9px 0; display: flex; }
+.paso { position: absolute; left: 6px; right: 6px; top: calc(80px + var(--y) - 22px); transform: translateY(-100%); text-align: center; color: #fff; font-size: 21px; font-weight: 600; }
+.punto { position: absolute; left: 50%; top: calc(80px + var(--y)); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--naranja); border: 3px solid #fff; }
+.punto::after { content: ""; position: absolute; left: 5px; top: 15px; width: 2px; height: calc(150px - var(--y) - 9px); background: var(--naranja); }
+.tarjeta { display: flex; flex-direction: column; width: 100%; background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; }
+.etapa:target .tarjeta, .fila:target { outline: 3px solid var(--naranja); outline-offset: 2px; }
+.tarjeta .pantalla { width: 100%; height: 270px; object-fit: cover; object-position: top; border-bottom: 1px solid var(--linea); }
+#astrotrack .pantalla { object-position: bottom; }
+.datos { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 16px 14px 18px; }
+.datos h4 { display: flex; align-items: center; gap: 9px; font-size: 23px; }
+.datos h4 img { border-radius: 8px; }
+.datos p { margin: 10px 0 16px; font-size: 16px; color: var(--gris); flex: 1; }
+
+/* CalcIng */
+.calc { display: grid; grid-template-columns: 300px minmax(0, 480px); justify-content: center; gap: 72px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+.calc .pantalla { width: 300px; height: 440px; object-fit: cover; object-position: top; border-radius: 22px; }
+.calc h2 { display: flex; align-items: center; gap: 14px; font-size: 44px; }
+.calc h2 img { border-radius: 11px; }
+.calc p { margin: 16px 0 24px; font-size: 20px; color: var(--gris); }
+
+/* Filas compactas */
+.bloque { padding-top: 64px; padding-bottom: 72px; }
+#diario { border-top: 1px solid var(--linea); }
+.bloque > h2 { font-size: 38px; margin-bottom: 28px; }
+.filas { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; }
+.fila { display: flex; gap: 18px; border-radius: 12px; }
+.fila > img { border-radius: 14px; flex: none; width: 64px; height: 64px; }
+.fila h3 { font-size: 25px; }
+.fila p { margin: 4px 0 12px; color: var(--gris); }
+.tv { background: #1d2f3f; color: #fff; }
+.tv .fila p, .nota { color: #c9d6e1; }
+.tv .bloque > h2 { margin-bottom: 12px; }
+.nota { max-width: 44em; margin-bottom: 32px; }
+
+/* Pie */
+footer { background: var(--noche); color: #fff; }
+.pie { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; padding-top: 48px; padding-bottom: 36px; }
+.pie h2 { font-size: 32px; margin-bottom: 6px; }
+.pie p { color: #c6d5e2; }
+.legal { color: #9fb4c8; font-size: 15px; padding-bottom: 32px; }
+
+/* Tablet y celular: las etapas pasan a lista vertical sobre la línea del terreno */
+@media (max-width: 980px) {
+  .portada { grid-template-columns: 1fr; gap: 40px; padding-top: 28px; padding-bottom: 48px; }
+  .obra { background: var(--suelo); padding: 40px 0 48px; }
+  .perfil svg { display: none; }
+  .etapas { grid-template-columns: 1fr; gap: 32px; }
+  .etapas::before { content: ""; position: absolute; left: 7px; top: 12px; bottom: 0; width: 4px; background: var(--verde); }
+  .etapa { display: block; padding: 0 0 0 34px; }
+  .paso { position: static; transform: none; text-align: left; color: var(--tinta); font-size: 25px; margin-bottom: 12px; }
+  .punto { left: 9px; top: 14px; }
+  .punto::after { display: none; }
+  .tarjeta { flex-direction: row; }
+  .tarjeta .pantalla { width: 40%; max-width: 240px; height: auto; min-height: 250px; object-position: left top; border-bottom: 0; border-right: 1px solid var(--linea); }
+}
+@media (max-width: 640px) {
+  nav { display: none; }
+  .portada p { font-size: 18px; }
+  .filas { grid-template-columns: 1fr; }
+  .calc { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; padding-bottom: 48px; }
+  .calc .pantalla { order: 2; width: 100%; max-width: 300px; height: 380px; margin: 0 auto; }
+  .datos h4 { font-size: 21px; }
+  .datos h4 img { width: 30px; height: 30px; }
+  .bloque { padding-top: 48px; padding-bottom: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <img src="terraing-logo.png" alt="">
-    <div>
-      <h1>TerraIng Apps</h1>
-      <p>Apps Android para ingeniería civil, agronomía y el día a día · Pasaje, El Oro, Ecuador</p>
-    </div>
-  </header>
-
-  <div class="apps">
-    <a class="app" href="https://play.google.com/store/apps/details?id=com.aegis.securepro.gsm">
-      <strong>Aegis Secure Pro</strong><span class="tag">Google Play</span>
-      <span>Llamadas, contactos e historial con bloqueo a tu medida.</span>
-    </a>
-    <a class="app" href="https://play.google.com/store/apps/details?id=com.jluismp.notasya">
-      <strong>NotasYa</strong><span class="tag">Google Play</span>
-      <span>Notas de colores, búsqueda rápida y modo oscuro.</span>
-    </a>
-    <a class="app" href="https://play.google.com/store/apps/details?id=com.jluismp.astrotrack">
-      <strong>AstroTrack</strong><span class="tag">Google Play</span>
-      <span>Levantamientos con el GPS del celular: puntos UTM, áreas, DXF y PDF.</span>
-    </a>
-    <a class="app" href="https://play.google.com/store/apps/details?id=com.jluismp.geonivel">
-      <strong>GeoNivel Pro</strong><span class="tag">Google Play</span>
-      <span>Libreta de nivelación: cotas, cierre con tolerancia, control de tubería y bordillos.</span>
-    </a>
-    <a class="app" href="https://play.google.com/store/apps/details?id=com.jluismp.geosuelo">
-      <strong>GeoSuelo</strong><span class="tag">Google Play</span>
-      <span>Laboratorio de suelos: granulometría, Atterberg, SUCS y AASHTO.</span>
-    </a>
-    <a class="app" href="https://play.google.com/store/apps/details?id=com.jluismp.calcing">
-      <strong>CalcIng</strong><span class="tag">Google Play</span>
-      <span>Calculadora estándar, científica y gráfica.</span>
-    </a>
-    <a class="app" href="https://play.google.com/store/apps/details?id=com.jluismp.geozanja">
-      <strong>GeoZanja</strong><span class="tag">Google Play</span>
-      <span>Cotas de tubería y volúmenes de zanja, con informe en PDF.</span>
-    </a>
-    <a class="app" href="https://play.google.com/store/apps/details?id=com.jluismp.calcumaestro">
-      <strong>CalcuMaestro</strong><span class="tag">Google Play</span>
-      <span>Cálculos de hormigón y losas para la obra.</span>
-    </a>
-    <a class="app" href="https://play.google.com/store/apps/details?id=com.jluismp.fotoaqui">
-      <strong>FotoAquí</strong><span class="tag">Google Play</span>
-      <span>Fotos con fecha, ubicación GPS, dirección y mapa en el sello.</span>
-    </a>
-    <a class="app" href="https://jluismp2023.github.io/visnora-descargas/">
-      <strong>Visnora Player</strong>
-      <span>Reproductor para tus listas de TV: celular, Android TV, Fire TV y Windows.</span>
-    </a>
+<header class="cielo">
+  <div class="ancho barra">
+    <a class="marca" href="#"><img src="terraing-logo.png" alt="" width="52" height="52"> TerraIng Apps</a>
+    <nav><a href="#obra">Obra</a><a href="#diario">Día a día</a><a href="#tv">TV</a><a href="#contacto">Contacto</a></nav>
   </div>
+  <div class="ancho portada">
+    <div>
+      <h1>Aplicaciones para vías y obra civil</h1>
+      <p>Mide, nivela, calcula y saca el informe desde tu celular Android. Descárgalas gratis en Google Play.</p>
+      <a class="btn naranja" href="#obra">Ver las apps de obra</a>
+    </div>
+    <div class="buscar">
+      <h2>¿Qué necesitas hacer?</h2>
+      <ul>
+<li><a href="#astrotrack"><span>Medir un lote</span><b>AstroTrack</b></a></li>
+<li><a href="#geonivel"><span>Nivelar una vía o tubería</span><b>GeoNivel Pro</b></a></li>
+<li><a href="#geozanja"><span>Calcular volumen de zanja</span><b>GeoZanja</b></a></li>
+<li><a href="#calcumaestro"><span>Saber cuánto hormigón pedir</span><b>CalcuMaestro</b></a></li>
+<li><a href="#geosuelo"><span>Clasificar un suelo</span><b>GeoSuelo</b></a></li>
+<li><a href="#calcing"><span>Graficar una función</span><b>CalcIng</b></a></li>
+<li><a href="#escanerya"><span>Escanear un documento</span><b>EscanerYa</b></a></li>
+<li><a href="#fotoaqui"><span>Tomar fotos con ubicación</span><b>FotoAquí</b></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+<main>
+<section class="obra" id="obra" aria-label="Apps para la obra">
+  <div class="ancho perfil">
+    <svg viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+      <path class="tierra" d="M-1000,70 C-650.0,70 -650.0,96 -300,96 C-100.0,96 -100.0,88 100,88 C200.0,88 200.0,46 300,46 C400.0,46 400.0,104 500,104 C600.0,104 600.0,60 700,60 C800.0,60 800.0,78 900,78 C1100.0,78 1100.0,52 1300,52 C1650.0,52 1650.0,90 2000,90 V161 H-1000 Z"/>
+      <path class="terreno" d="M-1000,70 C-650.0,70 -650.0,96 -300,96 C-100.0,96 -100.0,88 100,88 C200.0,88 200.0,46 300,46 C400.0,46 400.0,104 500,104 C600.0,104 600.0,60 700,60 C800.0,60 800.0,78 900,78 C1100.0,78 1100.0,52 1300,52 C1650.0,52 1650.0,90 2000,90"/>
+    </svg>
+    <div class="etapas">
+<article class="etapa" id="astrotrack" style="--y:88px">
+  <h3 class="paso">Medir el terreno</h3><i class="punto"></i>
+  <div class="tarjeta">
+    <img class="pantalla" src="pantallas/astrotrack.webp" alt="Mapa de AstroTrack con un polígono de 226,60 m²" width="540" height="960">
+    <div class="datos"><h4><img src="iconos/astrotrack.webp" alt="" width="36" height="36">AstroTrack</h4><p>Puntos UTM, áreas y perímetros con el GPS del celular. Exporta a DXF, CSV y PDF.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.jluismp.astrotrack" aria-label="AstroTrack en Google Play">Ver en Google Play</a></div>
+  </div>
+</article>
+<article class="etapa" id="geosuelo" style="--y:46px">
+  <h3 class="paso">Clasificar el suelo</h3><i class="punto"></i>
+  <div class="tarjeta">
+    <img class="pantalla" src="pantallas/geosuelo.webp" alt="Curva granulométrica en GeoSuelo" width="540" height="960">
+    <div class="datos"><h4><img src="iconos/geosuelo.webp" alt="" width="36" height="36">GeoSuelo</h4><p>Granulometría, límites de Atterberg y clasificación SUCS y AASHTO.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.jluismp.geosuelo" aria-label="GeoSuelo en Google Play">Ver en Google Play</a></div>
+  </div>
+</article>
+<article class="etapa" id="geozanja" style="--y:104px">
+  <h3 class="paso">Excavar la zanja</h3><i class="punto"></i>
+  <div class="tarjeta">
+    <img class="pantalla" src="pantallas/geozanja.webp" alt="Resultados de un tramo en GeoZanja" width="540" height="960">
+    <div class="datos"><h4><img src="iconos/geozanja.webp" alt="" width="36" height="36">GeoZanja</h4><p>Cota de cada tubo y volúmenes de excavación, relleno y desalojo, con informe en PDF.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.jluismp.geozanja" aria-label="GeoZanja en Google Play">Ver en Google Play</a></div>
+  </div>
+</article>
+<article class="etapa" id="geonivel" style="--y:60px">
+  <h3 class="paso">Controlar cotas</h3><i class="punto"></i>
+  <div class="tarjeta">
+    <img class="pantalla" src="pantallas/geonivel.webp" alt="Libreta de nivelación en GeoNivel Pro" width="540" height="960">
+    <div class="datos"><h4><img src="iconos/geonivel.webp" alt="" width="36" height="36">GeoNivel Pro</h4><p>Libreta de nivelación con cierre y tolerancia, para tubería y bordillos.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.jluismp.geonivel" aria-label="GeoNivel Pro en Google Play">Ver en Google Play</a></div>
+  </div>
+</article>
+<article class="etapa" id="calcumaestro" style="--y:78px">
+  <h3 class="paso">Fundir hormigón</h3><i class="punto"></i>
+  <div class="tarjeta">
+    <img class="pantalla" src="pantallas/calcumaestro.webp" alt="Elementos de hormigón en CalcuMaestro" width="540" height="960">
+    <div class="datos"><h4><img src="iconos/calcumaestro.webp" alt="" width="36" height="36">CalcuMaestro</h4><p>Volumen de columnas, vigas, losas, aceras y bordillos antes de fundir.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.jluismp.calcumaestro" aria-label="CalcuMaestro en Google Play">Ver en Google Play</a></div>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
 
-  <footer>Contacto: jluismp2023@gmail.com</footer>
+<section class="ancho calc" id="calcing">
+  <img class="pantalla" src="pantallas/calcing.webp" alt="Parábola graficada en CalcIng" width="540" height="1169">
+  <div>
+    <h2><img src="iconos/calcing.webp" alt="" width="48" height="48">CalcIng</h2>
+    <p>Calculadora estándar, científica y gráfica en una sola app. Para la universidad, la oficina y la obra.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.jluismp.calcing" aria-label="CalcIng en Google Play">Ver en Google Play</a>
+  </div>
+</section>
+
+<section class="ancho bloque" id="diario">
+  <h2>Para el día a día</h2>
+  <div class="filas">
+<article class="fila" id="notasya"><img src="iconos/notasya.webp" alt="" width="64" height="64"><div><h3>NotasYa</h3><p>Notas de colores, búsqueda rápida y modo oscuro.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.jluismp.notasya" aria-label="NotasYa en Google Play">Ver en Google Play</a></div></article>
+<article class="fila" id="escanerya"><img src="iconos/escanerya.webp" alt="" width="64" height="64"><div><h3>EscanerYa</h3><p>Escanea documentos a PDF y saca copia de cédula en una hoja A4.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.jluismp.escanerya" aria-label="EscanerYa en Google Play">Ver en Google Play</a></div></article>
+<article class="fila" id="fotoaqui"><img src="iconos/fotoaqui.webp" alt="" width="64" height="64"><div><h3>FotoAquí</h3><p>Fotos con fecha, ubicación GPS, dirección y mapa en el sello.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.jluismp.fotoaqui" aria-label="FotoAquí en Google Play">Ver en Google Play</a></div></article>
+<article class="fila" id="aegis"><img src="iconos/aegis.webp" alt="" width="64" height="64"><div><h3>Aegis Secure Pro</h3><p>Llamadas, contactos e historial con bloqueo a tu medida.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.aegis.securepro.gsm" aria-label="Aegis Secure Pro en Google Play">Ver en Google Play</a></div></article>
+  </div>
+</section>
+
+<section class="tv" id="tv">
+  <div class="ancho bloque">
+    <h2>Reproductores de TV</h2>
+    <p class="nota">Se descargan desde su propia página, no desde Google Play. Son solo reproductores: no incluyen canales ni contenido. Cada usuario pone su propia cuenta o lista autorizada.</p>
+    <div class="filas">
+<article class="fila" id="visnora"><img src="iconos/visnora.webp" alt="" width="64" height="64"><div><h3>Visnora Player</h3><p>Para celular, Android TV, Fire TV y Windows.</p><a class="btn claro" href="https://jluismp2023.github.io/visnora-descargas/" aria-label="Descargar Visnora Player">Ir a la descarga</a></div></article>
+<article class="fila" id="ondara"><img src="iconos/ondara.webp" alt="" width="64" height="64"><div><h3>Ondara TV</h3><p>Menús en vertical en el celular. También para TV y Windows.</p><a class="btn claro" href="https://jluismp2023.github.io/ondara-descargas/" aria-label="Descargar Ondara TV">Ir a la descarga</a></div></article>
+    </div>
+  </div>
+</section>
 </main>
+<footer id="contacto">
+  <div class="ancho pie">
+    <div>
+      <h2>¿Dudas, una falla o una idea?</h2>
+      <p>Escríbeme y cuéntame qué app usas y qué necesitas.</p>
+    </div>
+    <a class="btn naranja" href="mailto:jluismp2023@gmail.com?subject=TerraIng%20Apps">jluismp2023@gmail.com</a>
+  </div>
+  <div class="ancho legal">TerraIng Apps · Pasaje, El Oro, Ecuador. Google Play es una marca de Google LLC.</div>
+</footer>
 </body>
 </html>
