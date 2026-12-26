@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SintonYa · Radios en vivo para Android</title>
-<meta name="description" content="Radios en vivo de Ecuador y otros ocho países, en celular y tablet Android. Gratis, sin anuncios y sin cuenta.">
+<title>SintonYa · Radios en vivo para Android y Windows</title>
+<meta name="description" content="Radios en vivo de Ecuador y otros ocho países, en celular, tablet y computadora. Gratis, sin anuncios y sin cuenta.">
 <link rel="canonical" href="https://jluismp2023.github.io/sintonya/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SintonYa: radios en vivo">
-<meta property="og:description" content="Radios en vivo de nueve países en su celular o tablet. Gratis y sin anuncios.">
+<meta property="og:description" content="Radios en vivo de nueve países en su celular, tablet o computadora. Gratis y sin anuncios.">
 <meta property="og:url" content="https://jluismp2023.github.io/sintonya/">
 <meta property="og:image" content="https://jluismp2023.github.io/sintonya/icono.png">
 <link rel="icon" href="icono.png">
@@ -33,11 +33,15 @@ h1{font-size:clamp(38px,5.6vw,62px)}
 .txt p{font-size:19px;margin:18px 0 26px;max-width:30em}
 .btn{display:inline-block;background:var(--tinta);color:#fff;font-weight:800;font-size:19px;padding:16px 26px;border-radius:16px;text-decoration:none}
 .btn:hover{background:#33225c}
+.btn.win{background:var(--crema);color:var(--tinta)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn.win:hover{background:#fff}
 .txt .d{font-size:15px;margin:12px 0 0}
 .tel{border:9px solid var(--tinta);border-bottom:0;border-radius:38px 38px 0 0;width:min(320px,100%);margin:44px auto 0;height:540px;object-fit:cover;object-position:top;background:var(--noche)}
 .aviso{background:var(--sol)}
 .aviso .a{padding-top:20px;padding-bottom:20px}
 section{padding:60px 0}
+h3{font-size:21px;margin:0 0 6px}
 h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:22px}
 .f{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:40px;align-items:center}
 .f img{border-radius:26px;border:7px solid var(--tinta)}
@@ -52,7 +56,7 @@ footer{background:var(--tinta);color:#fff;padding:36px 0;font-size:15px}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:10px}
 footer a{padding:8px 0}
 .em{color:#cfc6e6;max-width:52em}
-@media(max-width:820px){.top .a{grid-template-columns:1fr}.txt{padding:32px 0 0}.tel{height:430px;margin-top:12px}.f{grid-template-columns:1fr 1fr;gap:18px}.f div{grid-column:1/-1;grid-row:1}section{padding:44px 0}.btn{display:block;text-align:center}}
+@media(max-width:820px){.top .a{grid-template-columns:1fr}.txt{padding:32px 0 0}.tel{height:430px;margin-top:12px}.f{grid-template-columns:1fr 1fr;gap:18px}.f div{grid-column:1/-1;grid-row:1}section{padding:44px 0}.btn{display:block;text-align:center}.btns{display:block}.btn.win{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -60,13 +64,14 @@ footer a{padding:8px 0}
   <div class="txt">
     <div class="logo"><img src="icono.png" alt="" width="76" height="76">SintonYa</div>
     <h1>Las radios de su país, en vivo y al toque</h1>
-    <p>Para celular y tablet Android. Gratis, sin anuncios y sin crear cuenta.</p>
-    <a class="btn" href="SintonYa.apk" download>Descargar para Android</a>
-    <p class="d">Versión de prueba 1.2.0 · 34 MB · Android 7 o superior</p>
+    <p>Para celular, tablet y computadora. Gratis, sin anuncios y sin crear cuenta.</p>
+    <div class="btns"><a class="btn" href="SintonYa.apk" download>Descargar para Android</a>
+    <a class="btn win" href="SintonYa-Setup.exe" download>Descargar para Windows</a></div>
+    <p class="d">Versión de prueba 1.2.0<br>Android 7 o superior: 34 MB<br>Windows 10 y 11 de 64 bits: 100 MB</p>
   </div>
   <img class="tel" src="inicio.webp" alt="Inicio de SintonYa con países, emisora del día y más escuchadas" width="720" height="1480">
 </div></header>
-<div class="aviso"><div class="a"><strong>Es una versión de prueba.</strong> Si algo falla, escriba a <a href="mailto:jluismp2023@gmail.com?subject=SintonYa%3A%20prueba">jluismp2023@gmail.com</a> con el nombre de la emisora y el modelo de su equipo. Para instalar la versión definitiva puede que tenga que desinstalar esta antes.</div></div>
+<div class="aviso"><div class="a"><strong>Es una versión de prueba.</strong> Si algo falla, escriba a <a href="mailto:jluismp2023@gmail.com?subject=SintonYa%3A%20prueba">jluismp2023@gmail.com</a> con el nombre de la emisora y el modelo de su equipo. Para instalar la versión definitiva en Android puede que tenga que desinstalar esta antes.</div></div>
 <main>
 <section><div class="a f">
   <img src="paises.webp" alt="Buscador de países" width="720" height="1480" loading="lazy">
@@ -77,21 +82,28 @@ footer a{padding:8px 0}
       <li>Ecuador, Colombia, Perú, México, Argentina, Chile, Venezuela, España y las radios en español de Estados Unidos.</li>
       <li>Búsqueda por nombre, ciudad, provincia o género.</li>
       <li>Favoritas y últimas escuchadas a la mano.</li>
-      <li>Sigue sonando con la pantalla apagada, y puede ponerle apagado automático de 15 a 90 minutos.</li>
+      <li>Sigue sonando con la pantalla apagada o la ventana minimizada, y puede ponerle apagado automático de 15 a 90 minutos.</li>
     </ul>
   </div>
 </div></section>
 <section class="tab" style="padding-top:0"><div class="a">
-  <h2>También en tablet</h2>
+  <h2>También en tablet y computadora</h2>
   <p>En pantalla grande el reproductor queda siempre a la vista, al lado de la lista.</p>
-  <img src="tablet.webp" alt="SintonYa en una tablet horizontal" width="1600" height="1000" loading="lazy">
+  <img src="tablet.webp" alt="SintonYa en pantalla grande" width="1600" height="1000" loading="lazy">
 </div></section>
 <section class="in" id="instalar"><div class="a">
   <h2>Cómo instalarla</h2>
+  <h3>En Android</h3>
   <ol>
     <li>Toque <strong>Descargar para Android</strong> desde el celular o la tablet.</li>
     <li>Abra el archivo <strong>SintonYa.apk</strong>. Android le pedirá permiso para instalar desde el navegador: actívelo y regrese.</li>
     <li>Toque <strong>Instalar</strong>. Play Protect puede mostrar un aviso, porque la app no se descargó de Google Play.</li>
+  </ol>
+  <h3>En Windows</h3>
+  <ol>
+    <li>Toque <strong>Descargar para Windows</strong> y abra <strong>SintonYa-Setup.exe</strong>.</li>
+    <li>Si aparece un aviso azul de Windows, pulse <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>. Sale porque el instalador aún no tiene firma comercial.</li>
+    <li>Abra SintonYa desde el escritorio o el menú Inicio. Al cerrar la ventana, la radio se apaga.</li>
   </ol>
   <p>Escuchar gasta entre 30 y 60 MB por hora en la mayoría de emisoras. En pausa no gasta datos.</p>
 </div></section>
